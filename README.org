@@ -1,8 +1,14 @@
-#+title: emacs-dockerfiles
 #+author: conao3
 
-[[https://github.com/conao3/emacs-dockerfiles/blob/master/LICENSE][https://img.shields.io/github/license/conao3/emacs-dockerfiles.svg?style=flat-square]]
-[[https://github.com/conao3/emacs-dockerfiles/releases][https://img.shields.io/github/tag/conao3/emacs-dockerfiles.svg?style=flat-square]]
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="emacs-dockerfiles: Dockerfiles that build Emacs 27.1 from source on Linux distributions" width="880"></p>
+
+#+html: <p align="center"><strong>Dockerfiles that build Emacs 27.1 from source on Linux distributions</strong></p>
+
+#+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/emacs-dockerfiles" alt="License"></a> <a href="https://github.com/conao3/emacs-dockerfiles/stargazers"><img src="https://img.shields.io/github/stars/conao3/emacs-dockerfiles?style=flat" alt="GitHub stars"></a></p>
+
+#+html: <p align="center"><a href="#getting-started">Getting Started</a> | <a href="#build-configuration">Build Configuration</a> | <a href="#contributing">Contributing</a> | <a href="#license">License</a></p>
+
+#+html: <h1>emacs-dockerfiles</h1>
 
 * Overview
 
