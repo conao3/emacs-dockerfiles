@@ -1,98 +1,54 @@
 #+author: conao3
 
 #+html: <p align="center"><img src="docs/assets/banner.png" alt="emacs-dockerfiles: Dockerfiles that build Emacs 27.1 from source on Linux distributions" width="880"></p>
-
 #+html: <p align="center"><strong>Dockerfiles that build Emacs 27.1 from source on Linux distributions</strong></p>
-
 #+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/emacs-dockerfiles" alt="License"></a> <a href="https://github.com/conao3/emacs-dockerfiles/stargazers"><img src="https://img.shields.io/github/stars/conao3/emacs-dockerfiles?style=flat" alt="GitHub stars"></a></p>
-
-#+html: <p align="center"><a href="#getting-started">Getting Started</a> | <a href="#build-configuration">Build Configuration</a> | <a href="#contributing">Contributing</a> | <a href="#license">License</a></p>
-
+#+html: <p align="center"><a href="#usage">Usage</a> | <a href="#distributions">Distributions</a> | <a href="#license">License</a></p>
 #+html: <h1>emacs-dockerfiles</h1>
 
-* Overview
+Testing Emacs packages or configurations across Linux distributions takes repetitive setup when each base image uses different package names and build toolchains. =emacs-dockerfiles= provides reproducible Dockerfiles that compile GNU Emacs 27.1 from source with consistent feature flags on Arch, CentOS, Debian, and Ubuntu.
 
-A collection of Dockerfiles for building Emacs 27.1 from source on various Linux distributions.
+* Usage
 
-This project provides ready-to-use Docker configurations for compiling Emacs with full feature support, including native JSON parsing, dynamic modules, and GTK3 integration.
-
-** Supported Distributions
-
-- Ubuntu 20.04
-- Debian
-- CentOS
-- Arch Linux
-
-* Getting Started
-
-** Prerequisites
-
-- Docker installed on your system
-- Basic familiarity with Docker commands
-
-** Building an Image
-
-Clone the repository and build the image for your preferred distribution:
+Build an image from any distribution Dockerfile and launch Emacs inside the container:
 
 #+begin_src shell
 git clone https://github.com/conao3/emacs-dockerfiles.git
 cd emacs-dockerfiles
-
-# Build for Ubuntu
 docker build -t emacs:27.1-ubuntu -f emacs-27.1/Dockerfile-ubuntu .
-
-# Build for Debian
-docker build -t emacs:27.1-debian -f emacs-27.1/Dockerfile-debian .
-
-# Build for CentOS
-docker build -t emacs:27.1-centos -f emacs-27.1/Dockerfile-centos .
-
-# Build for Arch Linux
-docker build -t emacs:27.1-arch -f emacs-27.1/Dockerfile-arch .
-#+end_src
-
-** Running the Container
-
-#+begin_src shell
 docker run -it emacs:27.1-ubuntu
 #+end_src
 
-* Build Configuration
+Verify the compiled version and enabled features from the container shell:
 
-The Emacs builds are configured with the following features enabled:
-
-- GTK3 toolkit
-- Native JSON support (libjansson)
-- Dynamic module support
-- HarfBuzz text shaping
-- GnuTLS encryption
-- XML parsing
-- Image format support (PNG, JPEG, TIFF, GIF, SVG)
-- D-Bus integration
-- System notifications via inotify
-- Portable dumper
-
-* Editor Configuration
-
-For editing Dockerfiles in Emacs, consider adding this configuration:
-
-#+begin_src emacs-lisp
-(use-package dockerfile-mode
-  :mode "Dockerfile-[^/]*\\'")
+#+begin_src shell
+docker run --rm emacs:27.1-ubuntu emacs --batch --eval '(princ (emacs-version))'
 #+end_src
 
-* Contributing
+Example output:
 
-Contributions are welcome. Please feel free to submit issues and pull requests.
+#+begin_src text
+GNU Emacs 27.1 (build 1, x86_64-pc-linux-gnu, GTK+ Version 3.24.20)
+#+end_src
+
+* Distributions
+
+Each Dockerfile compiles Emacs 27.1 with GTK3, =jansson= native JSON, dynamic modules, HarfBuzz, GnuTLS, and portable dumper (=pdumper=) support.
+
+| Distribution | Dockerfile                     |
+|--------------+--------------------------------|
+| Arch Linux   | =emacs-27.1/Dockerfile-arch=   |
+| CentOS       | =emacs-27.1/Dockerfile-centos= |
+| Debian       | =emacs-27.1/Dockerfile-debian= |
+| Ubuntu       | =emacs-27.1/Dockerfile-ubuntu= |
+
+* Enabled Features
+
+- GTK3 toolkit and HarfBuzz text shaping
+- Native JSON parsing via =jansson=
+- Dynamic module loading (=--with-modules=)
+- GnuTLS support and portable dumper (=pdumper=)
 
 * License
 
-MIT License
-
-Copyright (c) Naoya Yamashita
-
-See [[https://github.com/conao3/emacs-dockerfiles/blob/master/LICENSE][LICENSE]] for details.
-
-* Author
-
-Naoya Yamashita ([[https://github.com/conao3][conao3]])
+Licensed under the [[file:LICENSE][Apache-2.0]] License. Copyright (c) conao3.
